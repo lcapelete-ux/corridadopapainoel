@@ -59,3 +59,12 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 - O comprovante não trava mais a inscrição: as fotos são reduzidas para JPG antes do envio. Se o envio falhar mesmo assim, a inscrição é gravada e a pessoa é avisada para mandar o comprovante pelo botão "Já me inscrevi".
 - Toda falha fica registrada. No painel, aba Inscrições, o cartão **"Tentativas com erro"** mostra nome, WhatsApp, etapa, motivo e um botão para chamar a pessoa. Se ela se inscrever depois, a tentativa aparece como "Conseguiu se inscrever depois".
 - `supabase/diagnostico-inscricoes.sql` (só leitura) mostra o status das inscrições, a configuração da pasta e os comprovantes enviados sem inscrição correspondente.
+
+## Backup das inscrições
+- No painel, aba Inscrições, o botão **💾 Baixar backup** gera um Excel (`backup-corrida-AAAA-MM-DD_HHhMM.xlsx`) com 4 abas: Inscrições, Resumo, Financeiro e Dados originais (todas as colunas do banco, para restaurar se precisar).
+- A biblioteca do Excel (`assets/xlsx-0.18.5.full.min.js`, SheetJS) só é baixada no clique. Se não carregar, o botão baixa um CSV.
+- Faça um backup por semana e guarde no Drive. O arquivo tem telefones e e-mails: não coloque no repositório.
+
+## Segurança
+- `supabase/seguranca.sql` (já incluso no `tudo.sql`) tira a permissão de chamar pela internet as funções internas (gatilhos) e deixa o relatório de visitas só para quem está logado.
+- No Supabase, ative também: Authentication → Sign In / Providers → Email → **Prevent use of leaked passwords**.
