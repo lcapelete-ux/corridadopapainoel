@@ -53,3 +53,9 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 - A receita das inscrições entra sozinha (pagas = recebido; a confirmar = a receber).
 - Marcelo, wilson e fernando veem e lançam; só o marcelo apaga. Cartões com saldo atual e saldo previsto, filtros, despesas por categoria e relatório em **CSV** e **PDF** (respeitam os filtros).
 
+
+## Inscrições que falharam
+- Rode `supabase/tentativas.sql` (já incluso no `tudo.sql`). Ele cria a tabela `registration_attempts` e amplia a pasta `comprovantes` (até 10 MB; JPG, PNG, WEBP, HEIC e PDF).
+- O comprovante não trava mais a inscrição: as fotos são reduzidas para JPG antes do envio. Se o envio falhar mesmo assim, a inscrição é gravada e a pessoa é avisada para mandar o comprovante pelo botão "Já me inscrevi".
+- Toda falha fica registrada. No painel, aba Inscrições, o cartão **"Tentativas com erro"** mostra nome, WhatsApp, etapa, motivo e um botão para chamar a pessoa. Se ela se inscrever depois, a tentativa aparece como "Conseguiu se inscrever depois".
+- `supabase/diagnostico-inscricoes.sql` (só leitura) mostra o status das inscrições, a configuração da pasta e os comprovantes enviados sem inscrição correspondente.
