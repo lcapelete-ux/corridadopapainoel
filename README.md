@@ -68,3 +68,9 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 ## Segurança
 - `supabase/seguranca.sql` (já incluso no `tudo.sql`) tira a permissão de chamar pela internet as funções internas (gatilhos) e deixa o relatório de visitas só para quem está logado.
 - No Supabase, ative também: Authentication → Sign In / Providers → Email → **Prevent use of leaked passwords**.
+
+## Proteção do Reset
+- `supabase/protecao-reset.sql` (já aplicado e incluso no `tudo.sql`):
+  - O banco recusa apagar mais de 3 inscrições de uma vez, a não ser pela função `zerar_inscricoes`, que confere a senha do marcelo no próprio Supabase.
+  - Toda inscrição apagada vai antes para a tabela `registrations_lixeira`. O comando para recuperar está no fim do arquivo.
+- No painel, o botão **Reset 2026** pede a frase "APAGAR TUDO" e a senha do marcelo, e baixa o backup em Excel antes de apagar. Sem o backup, nada é apagado.
