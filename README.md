@@ -80,3 +80,8 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 - No formulário, o botão **🔎 Consultar minha inscrição** pede o WhatsApp e mostra cada inscrição daquele número: ✅ pagamento confirmado, ⏳ aguardando confirmação (com ou sem comprovante) ou ⌛ expirada.
 - "Expirada" é a inscrição que o admin apagou pelo painel (fica na lixeira). As apagadas pelo Reset anual não aparecem como expiradas.
 - A consulta mostra só o primeiro nome e a inicial do sobrenome. A busca usa os 8 últimos dígitos do celular, então funciona mesmo se a pessoa digitou o número com um 9 a mais ou a menos.
+
+## Relatório por idade
+- Painel → aba **🎂 Idades**: idade de cada inscrito no dia da corrida (23/12/2026), por faixa (18–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50–59, 60+), com barras de pagos e aguardando, idade média e mediana, faixa com mais gente, mais novo e mais velho.
+- Filtros: Todos, Só pagos, Só aguardando. O botão **PDF** baixa o relatório.
+- Usa os dados já carregados no painel; não precisa de SQL.
