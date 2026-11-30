@@ -74,3 +74,9 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
   - O banco recusa apagar mais de 3 inscrições de uma vez, a não ser pela função `zerar_inscricoes`, que confere a senha do marcelo no próprio Supabase.
   - Toda inscrição apagada vai antes para a tabela `registrations_lixeira`. O comando para recuperar está no fim do arquivo.
 - No painel, o botão **Reset 2026** pede a frase "APAGAR TUDO" e a senha do marcelo, e baixa o backup em Excel antes de apagar. Sem o backup, nada é apagado.
+
+## Consultar minha inscrição
+- Rode `supabase/consulta-inscricao.sql` (já incluso no `tudo.sql`; precisa do `protecao-reset.sql` antes).
+- No formulário, o botão **🔎 Consultar minha inscrição** pede o WhatsApp e mostra cada inscrição daquele número: ✅ pagamento confirmado, ⏳ aguardando confirmação (com ou sem comprovante) ou ⌛ expirada.
+- "Expirada" é a inscrição que o admin apagou pelo painel (fica na lixeira). As apagadas pelo Reset anual não aparecem como expiradas.
+- A consulta mostra só o primeiro nome e a inicial do sobrenome. A busca usa os 8 últimos dígitos do celular, então funciona mesmo se a pessoa digitou o número com um 9 a mais ou a menos.
