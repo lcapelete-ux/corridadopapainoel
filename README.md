@@ -85,3 +85,10 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 - Painel → aba **🎂 Idades**: idade de cada inscrito no dia da corrida (23/12/2026), por faixa (18–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50–59, 60+), com barras de pagos e aguardando, idade média e mediana, faixa com mais gente, mais novo e mais velho.
 - Filtros: Todos, Só pagos, Só aguardando. O botão **PDF** baixa o relatório.
 - Usa os dados já carregados no painel; não precisa de SQL.
+
+## Corrigir nome ou transferir inscrição
+- Rode `supabase/editar-inscricao.sql` (já incluso no `tudo.sql`).
+- No painel, aba Inscrições, embaixo do nome de cada inscrito há o link **✏️ editar / transferir** (os três admins veem).
+  - **Corrigir dados**: arruma erro de digitação em nome, WhatsApp, e-mail ou nascimento. Pagamento e comprovante continuam.
+  - **Transferir**: passa a vaga para outra pessoa (novos dados, 18+ e aceite do regulamento marcado). O pagamento já feito vale para a nova pessoa e fica como "Conta de: nome antigo".
+- Cada alteração é guardada em `registration_changes` (quem fez, quando, antes e depois) e aparece no histórico da própria janela.
