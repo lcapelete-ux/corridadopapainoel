@@ -1037,6 +1037,7 @@ create policy "admin le historico" on public.registration_changes
   for select to authenticated using (true);
 revoke all on public.registration_changes from anon;
 revoke insert, update, delete on public.registration_changes from authenticated;
+grant select on public.registration_changes to authenticated;
 
 create or replace function public.editar_inscricao(
   p_id bigint, p_tipo text, p_first text, p_last text, p_phone text,
@@ -1112,3 +1113,5 @@ begin
 end $$;
 revoke execute on function public.editar_inscricao(bigint, text, text, text, text, text, date, text) from public, anon;
 grant execute on function public.editar_inscricao(bigint, text, text, text, text, text, date, text) to authenticated;
+-- Faz a API do Supabase enxergar a função nova na hora.
+notify pgrst, 'reload schema';
