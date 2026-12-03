@@ -101,3 +101,13 @@ Quando o site abre, aparece um aviso em tela cheia "🔥 Últimas vagas" com o *
 - Com 10 vagas ou menos o título muda para "🚨 Acabando! 🚨".
 - Mostra a barra de % lotado, os dias até a largada e o valor do lote atual.
 - O botão "Garantir minha vaga" fecha o aviso e leva direto ao formulário. Fecha também com ×, Esc ou clicando fora.
+
+## Lista de espera (depois das vagas esgotarem)
+
+Quando as vagas acabam, a tela de "Vagas esgotadas" mostra um formulário de lista de espera com **só nome e celular**, avisando que entramos em contato caso apareça vaga. São **10 vagas de espera**: ao preencher as 10 a lista encerra de vez ("Lista de espera encerrada").
+
+- Rode `supabase/lista-espera.sql` no SQL Editor do Supabase (também está no `tudo.sql`).
+- Só abre quando o motivo do encerramento é o limite de vagas; se uma vaga reabrir (inscrição removida), o formulário some e a inscrição normal volta.
+- O mesmo celular não entra duas vezes (compara os 8 últimos dígitos).
+- A trava de 10 é no banco, então não passa nem com duas pessoas entrando juntas.
+- No painel, aba **⏳ Espera**: lista na ordem de chegada, botão WhatsApp e, só para o marcelo, "Remover".
