@@ -92,3 +92,12 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
   - **Corrigir dados**: arruma erro de digitação em nome, WhatsApp, e-mail ou nascimento. Pagamento e comprovante continuam.
   - **Transferir**: passa a vaga para outra pessoa (novos dados, 18+ e aceite do regulamento marcado). O pagamento já feito vale para a nova pessoa e fica como "Conta de: nome antigo".
 - Cada alteração é guardada em `registration_changes` (quem fez, quando, antes e depois) e aparece no histórico da própria janela.
+
+## Aviso de últimas vagas (ao abrir o site)
+
+Quando o site abre, aparece um aviso em tela cheia "🔥 Últimas vagas" com o **número real** de vagas restantes (limite − inscritos, vindo de `inscricoes_status`; inclui as vagas externas se `vagas-externas.sql` estiver instalado).
+
+- Aparece **uma vez por visita**, logo depois da tela de abertura, e só enquanto as inscrições estão abertas e ainda há vaga.
+- Com 10 vagas ou menos o título muda para "🚨 Acabando! 🚨".
+- Mostra a barra de % lotado, os dias até a largada e o valor do lote atual.
+- O botão "Garantir minha vaga" fecha o aviso e leva direto ao formulário. Fecha também com ×, Esc ou clicando fora.
