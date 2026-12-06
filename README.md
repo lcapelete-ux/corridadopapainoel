@@ -111,3 +111,16 @@ Quando as vagas acabam, a tela de "Vagas esgotadas" mostra um formulário de lis
 - O mesmo celular não entra duas vezes (compara os 8 últimos dígitos).
 - A trava de 10 é no banco, então não passa nem com duas pessoas entrando juntas.
 - No painel, aba **⏳ Espera**: lista na ordem de chegada, botão WhatsApp e, só para o marcelo, "Remover".
+
+## Liberar vaga da lista de espera (link especial)
+
+Fluxo: o admin libera a pessoa da lista de espera e ela se inscreve sozinha, com o Pix, mesmo com as vagas esgotadas.
+
+1. No painel, aba **⏳ Espera**, clique em **Liberar vaga** na pessoa (dá para **desfazer** até ela se inscrever).
+2. Clique em **📋 Copiar link especial** e mande para ela, ou use o botão **WhatsApp** da linha, que já leva a mensagem pronta com o link.
+3. Ela abre o link, digita o celular e, se foi liberada, aparece o formulário normal com o valor do último lote, a chave Pix e o botão de copiar. Se ainda não foi, ela vê a posição na fila.
+4. Depois que ela se inscreve, a linha mostra "já se inscreveu" e a vaga não pode ser usada de novo.
+
+- O mesmo botão "Já está na lista de espera?" aparece na tela de vagas esgotadas do site, sem precisar do link.
+- Rode `supabase/lista-espera-liberar.sql` no SQL Editor (também está no `tudo.sql`). Ele reescreve a trava `registrations_guard()`: se rodar de novo o `aviso-pagamento.sql`, rode este arquivo logo depois.
+- A liberação só vale com as vagas esgotadas e para o celular que está na lista (compara os 8 últimos dígitos). O valor é o do último lote.
