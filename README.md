@@ -124,3 +124,10 @@ Fluxo: o admin libera a pessoa da lista de espera e ela se inscreve sozinha, com
 - O mesmo botão "Já está na lista de espera?" aparece na tela de vagas esgotadas do site, sem precisar do link.
 - Rode `supabase/lista-espera-liberar.sql` no SQL Editor (também está no `tudo.sql`). Ele reescreve a trava `registrations_guard()`: se rodar de novo o `aviso-pagamento.sql`, rode este arquivo logo depois.
 - A liberação só vale com as vagas esgotadas e para o celular que está na lista (compara os 8 últimos dígitos). O valor é o do último lote.
+
+## Inscrição extra feita pelo admin e etiquetas
+
+- No painel, aba de inscrições, o botão **➕ Inscrição extra** cadastra alguém direto, **mesmo com as vagas esgotadas ou encerradas**. Pede nome, sobrenome, WhatsApp, nascimento (18+), e-mail opcional, valor opcional (se vazio usa o valor do lote) e a situação do pagamento: Pendente, Já pago ou Isento (cortesia). Se a pessoa estava na lista de espera, a vaga dela fica marcada como usada.
+- Só o admin logado consegue: a trava do banco só abre a exceção para a função `admin_inscrever` chamada por usuário autenticado. Visitante continua barrado.
+- **Etiquetas:** o admin cria etiquetas com nome e cor (ex.: "Sem kit") e aplica nas inscrições pelo link **🏷️ etiquetas** embaixo do nome, ou já no cadastro da inscrição extra. Só o marcelo apaga uma etiqueta.
+- SQLs, nesta ordem (ou rode o `tudo.sql`): `lista-espera.sql`, `lista-espera-liberar.sql`, `admin-inscricao.sql`, `etiquetas.sql`. O `admin-inscricao.sql` reescreve a trava `registrations_guard()`.
