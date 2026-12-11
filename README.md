@@ -131,3 +131,7 @@ Fluxo: o admin libera a pessoa da lista de espera e ela se inscreve sozinha, com
 - Só o admin logado consegue: a trava do banco só abre a exceção para a função `admin_inscrever` chamada por usuário autenticado. Visitante continua barrado.
 - **Etiquetas:** o admin cria etiquetas com nome e cor (ex.: "Sem kit") e aplica nas inscrições pelo link **🏷️ etiquetas** embaixo do nome, ou já no cadastro da inscrição extra. Só o marcelo apaga uma etiqueta.
 - SQLs, nesta ordem (ou rode o `tudo.sql`): `lista-espera.sql`, `lista-espera-liberar.sql`, `admin-inscricao.sql`, `etiquetas.sql`. O `admin-inscricao.sql` reescreve a trava `registrations_guard()`.
+
+## Filtro das inscrições no painel
+
+Acima da tabela de inscrições há o filtro **Todos / ✅ Pagos / ⏳ Não pagos / 🕒 Em espera**, cada um com a contagem. "Não pagos" são as inscrições com pagamento pendente (isentos ficam só em "Todos"). "Em espera" mostra a lista de espera (a mesma da aba ⏳ Espera) no lugar da tabela. Não precisa de SQL novo.
