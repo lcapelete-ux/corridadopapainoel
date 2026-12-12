@@ -150,3 +150,7 @@ O admin cria um link que só quem recebeu consegue usar, para a pessoa se inscre
 4. Na lista dá para **Cancelar/Reativar** o convite; só o marcelo **apaga**.
 
 Rode `supabase/convite.sql` no SQL Editor (também está no `tudo.sql`, depois do `admin-inscricao.sql`). Ele reescreve a trava `registrations_guard()`: se rodar de novo `aviso-pagamento.sql`, `lista-espera-liberar.sql` ou `admin-inscricao.sql`, rode o `convite.sql` logo depois. O código do convite nunca fica gravado na inscrição; o banco só registra qual convite foi usado.
+
+## Encerrar a lista de espera
+
+Na aba **⏳ Espera** (ou no filtro "Em espera") há o botão **Encerrar lista de espera** / **Reabrir lista de espera**. Encerrada, ninguém novo entra: o site mostra "A lista de espera foi encerrada pelo organizador". Quem já está na lista continua nela, pode consultar o celular e você ainda pode liberar as vagas. Rode `supabase/lista-espera-encerrar.sql` (também está no `tudo.sql`, depois do `lista-espera-limite.sql`).
