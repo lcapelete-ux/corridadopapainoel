@@ -135,3 +135,7 @@ Fluxo: o admin libera a pessoa da lista de espera e ela se inscreve sozinha, com
 ## Filtro das inscrições no painel
 
 Acima da tabela de inscrições há o filtro **Todos / ✅ Pagos / ⏳ Não pagos / 🕒 Em espera**, cada um com a contagem. "Não pagos" são as inscrições com pagamento pendente (isentos ficam só em "Todos"). "Em espera" mostra a lista de espera (a mesma da aba ⏳ Espera) no lugar da tabela. Não precisa de SQL novo.
+
+## Admin aumenta as vagas da lista de espera
+
+Na aba **⏳ Espera** (ou no filtro "Em espera" das inscrições) há o campo **Vagas na lista de espera** (padrão 10), com **Salvar**, **+5** e **+10**. Aumentando o número, a lista reabre sozinha para novas pessoas; diminuindo, ninguém é removido, só fecha para novas entradas. Aceita de 1 a 500. Rode `supabase/lista-espera-limite.sql` no SQL Editor (também está no `tudo.sql`).
