@@ -139,3 +139,14 @@ Acima da tabela de inscrições há o filtro **Todos / ✅ Pagos / ⏳ Não pago
 ## Admin aumenta as vagas da lista de espera
 
 Na aba **⏳ Espera** (ou no filtro "Em espera" das inscrições) há o campo **Vagas na lista de espera** (padrão 10), com **Salvar**, **+5** e **+10**. Aumentando o número, a lista reabre sozinha para novas pessoas; diminuindo, ninguém é removido, só fecha para novas entradas. Aceita de 1 a 500. Rode `supabase/lista-espera-limite.sql` no SQL Editor (também está no `tudo.sql`).
+
+## Convite secreto de inscrição
+
+O admin cria um link que só quem recebeu consegue usar, para a pessoa se inscrever **mesmo com as vagas esgotadas ou as inscrições encerradas**.
+
+1. No painel, aba **🔗 Convite**: preencha "Para quem" (opcional), "Quantas pessoas podem usar" (padrão 1) e "Vence em quantos dias" (opcional) e clique em **Criar convite**.
+2. Use **Copiar link** ou **WhatsApp** (já vai com a mensagem pronta). O link tem um código longo e aleatório, impossível de adivinhar.
+3. Quem abre o link vê o formulário normal com o valor atual e a chave Pix. Convite usado, vencido ou cancelado mostra um aviso.
+4. Na lista dá para **Cancelar/Reativar** o convite; só o marcelo **apaga**.
+
+Rode `supabase/convite.sql` no SQL Editor (também está no `tudo.sql`, depois do `admin-inscricao.sql`). Ele reescreve a trava `registrations_guard()`: se rodar de novo `aviso-pagamento.sql`, `lista-espera-liberar.sql` ou `admin-inscricao.sql`, rode o `convite.sql` logo depois. O código do convite nunca fica gravado na inscrição; o banco só registra qual convite foi usado.
