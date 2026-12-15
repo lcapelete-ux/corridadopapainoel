@@ -154,3 +154,7 @@ Rode `supabase/convite.sql` no SQL Editor (também está no `tudo.sql`, depois d
 ## Encerrar a lista de espera
 
 Na aba **⏳ Espera** (ou no filtro "Em espera") há o botão **Encerrar lista de espera** / **Reabrir lista de espera**. Encerrada, ninguém novo entra: o site mostra "A lista de espera foi encerrada pelo organizador". Quem já está na lista continua nela, pode consultar o celular e você ainda pode liberar as vagas. Rode `supabase/lista-espera-encerrar.sql` (também está no `tudo.sql`, depois do `lista-espera-limite.sql`).
+
+## Inscrição cortesia (fora do financeiro)
+
+No **➕ Inscrição extra**, escolha **Pagamento: 🎁 Cortesia**. A inscrição entra na lista (mesmo com as vagas esgotadas) com valor R$ 0 e a marca "🎁 Cortesia", e **não é somada no financeiro**: não vira receita, não aparece como "a receber" e não entra na conta de custo por atleta (o card mostra "(sem N cortesias)"). Há também o filtro **🎁 Cortesias** na lista. Rode `supabase/cortesia.sql` no SQL Editor (também está no `tudo.sql`, depois do `admin-inscricao.sql`); ele só troca a função `admin_inscrever`, não mexe na trava.
