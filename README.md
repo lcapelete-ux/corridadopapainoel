@@ -158,3 +158,5 @@ Na aba **⏳ Espera** (ou no filtro "Em espera") há o botão **Encerrar lista d
 ## Inscrição cortesia (fora do financeiro)
 
 No **➕ Inscrição extra**, escolha **Pagamento: 🎁 Cortesia**. A inscrição entra na lista (mesmo com as vagas esgotadas) com valor R$ 0 e a marca "🎁 Cortesia", e **não é somada no financeiro**: não vira receita, não aparece como "a receber" e não entra na conta de custo por atleta (o card mostra "(sem N cortesias)"). Há também o filtro **🎁 Cortesias** na lista. Rode `supabase/cortesia.sql` no SQL Editor (também está no `tudo.sql`, depois do `admin-inscricao.sql`); ele só troca a função `admin_inscrever`, não mexe na trava.
+
+**Para quem já está inscrito:** na lista, embaixo do nome, aparece **🎁 tornar cortesia** (ou **↩ tirar cortesia**). Tornar cortesia zera o valor e tira do financeiro (se estava paga, o pagamento é desmarcado e aparece um aviso de reembolso). Tirar cortesia volta para pendente com o valor de antes. Isentos comuns (sóbrio grátis) não mostram o botão. Rode `supabase/cortesia-marcar.sql` (depois do `cortesia.sql`; também está no `tudo.sql`).
