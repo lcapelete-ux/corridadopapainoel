@@ -175,3 +175,7 @@ Não precisa rodar nada no Supabase para isso.
 ## Página de inscrição para convidados
 
 O link do **🔗 Convite** agora abre uma página só de inscrição: **`/inscricao/?convite=...`**. Ela mostra a data, a concentração e o local, e logo abaixo o formulário com o aviso do convite, sem o resto do site. Links de convite antigos (`/?convite=...` ou `/admin/?convite=...`) também abrem essa página. O link especial da lista de espera continua indo para o site normal.
+
+## Cidade obrigatória no formulário
+
+O formulário de inscrição pede **"Cidade onde mora (obrigatório)"**, logo abaixo do WhatsApp. A cidade aparece no painel embaixo do nome (📍), no backup em Excel (coluna "Cidade") e na Visão geral (card **Cidades**, com as que mais têm inscritos). Rode `supabase/cidade.sql` no SQL Editor (também está no `tudo.sql`). Enquanto o SQL não for rodado, a inscrição continua funcionando normalmente, só que a cidade não fica salva.
