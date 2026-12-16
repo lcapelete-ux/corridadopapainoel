@@ -171,3 +171,7 @@ O painel agora fica em **`/admin/`** (ex.: `https://SEU-SITE/admin/`), fora da p
 - A página `/admin/` não é indexada pelo Google (`noindex`) e não conta como visita do site.
 
 Não precisa rodar nada no Supabase para isso.
+
+## Página de inscrição para convidados
+
+O link do **🔗 Convite** agora abre uma página só de inscrição: **`/inscricao/?convite=...`**. Ela mostra a data, a concentração e o local, e logo abaixo o formulário com o aviso do convite, sem o resto do site. Links de convite antigos (`/?convite=...` ou `/admin/?convite=...`) também abrem essa página. O link especial da lista de espera continua indo para o site normal.
