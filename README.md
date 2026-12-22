@@ -190,6 +190,9 @@ falta pagar, as garrafas e um gráfico por bar (verde = pago, vermelho = a pagar
 O botão **📄 Relatório completo (PDF)** gera o resumo por bar com a situação, o gráfico, o detalhe
 de cada bar e o total pago e a pagar.
 
+Na **caixa**, o valor unitário é o preço de UMA garrafa: o total é caixas × 24 garrafas × valor da
+garrafa (dá para trocar o 24 no campo "garr./cx"). As garrafas da caixa entram na contagem de garrafas.
+
 Esse total não entra sozinho nas despesas do financeiro. Se quiser no resultado, lance o valor
 como despesa em "Cerveja/chopp".
 
