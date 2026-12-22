@@ -193,8 +193,10 @@ de cada bar e o total pago e a pagar.
 Na **caixa**, o valor unitário é o preço de UMA garrafa: o total é caixas × 24 garrafas × valor da
 garrafa (dá para trocar o 24 no campo "garr./cx"). As garrafas da caixa entram na contagem de garrafas.
 
-Esse total não entra sozinho nas despesas do financeiro. Se quiser no resultado, lance o valor
-como despesa em "Cerveja/chopp".
+Os bares entram sozinhos no financeiro: cada bar com gasto vira uma despesa automática em
+"Cerveja/chopp", paga ou a pagar conforme a marcação do quadro, e conta nos totais, no custo por
+atleta, no PDF, na planilha e no backup. Não lance o mesmo gasto à mão, senão conta em dobro (o
+painel avisa quando encontra um lançamento manual com nome de bar).
 
 Para ativar, rode `supabase/bares.sql` e depois `supabase/bares-pago.sql` no SQL Editor (podem rodar
 de novo sem problema). Qualquer admin lança, renomeia e marca pago; só o marcelo apaga lançamentos.
