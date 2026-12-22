@@ -180,19 +180,21 @@ O link do **🔗 Convite** agora abre uma página só de inscrição: **`/inscri
 
 O formulário de inscrição pede **"Cidade onde mora (obrigatório)"**, logo abaixo do WhatsApp. A cidade aparece no painel embaixo do nome (📍), no backup em Excel (coluna "Cidade") e na Visão geral (card **Cidades**, com as que mais têm inscritos). Rode `supabase/cidade.sql` no SQL Editor (também está no `tudo.sql`). Enquanto o SQL não for rodado, a inscrição continua funcionando normalmente, só que a cidade não fica salva.
 
-## Consumo nos bares (aba Financeiro)
+## Dashboard dos bares (aba Financeiro)
 
-No fim da aba **Financeiro** do painel aparecem os 6 bares do percurso (o 6º pode ser renomeado no ✏️).
-Em cada bar você lança **caixa**, **lata** ou **outro**, com quantidade e valor unitário. Nas caixas
-você informa quantas latas tem por caixa (padrão 12), e o painel calcula as latas equivalentes.
-O botão **📄 PDF dos bares** gera o relatório: total gasto, caixas, latas, gasto por pessoa que
-bebe cerveja, gráfico por bar e a tabela de cada bar.
+No fim da aba **Financeiro** há um quadro para cada um dos 6 bares (o 6º pode ser renomeado no ✏️).
+Cada quadro mostra garrafas, valor unitário (ou médio, se houver preços diferentes) e o total do bar.
+Você lança garrafa, caixa, lata ou outro, com quantidade e valor unitário, e marca o bar como
+**pago**. O painel guarda quem marcou e quando. No topo aparecem o total, o que já foi pago, o que
+falta pagar, as garrafas e um gráfico por bar (verde = pago, vermelho = a pagar).
+O botão **📄 Relatório completo (PDF)** gera o resumo por bar com a situação, o gráfico, o detalhe
+de cada bar e o total pago e a pagar.
 
-Esse total não entra sozinho nas despesas do financeiro. Se quiser que entre no resultado,
-lance o valor total como despesa na categoria "Cerveja/chopp".
+Esse total não entra sozinho nas despesas do financeiro. Se quiser no resultado, lance o valor
+como despesa em "Cerveja/chopp".
 
-Para ativar, rode `supabase/bares.sql` no SQL Editor (pode rodar de novo sem problema).
-Qualquer admin lança e renomeia bares, mas só o marcelo apaga lançamentos.
+Para ativar, rode `supabase/bares.sql` e depois `supabase/bares-pago.sql` no SQL Editor (podem rodar
+de novo sem problema). Qualquer admin lança, renomeia e marca pago; só o marcelo apaga lançamentos.
 
 O aviso "200 vagas preenchidas" não abre mais como popup quando o site carrega.
 Ele continua só como seção da página, logo abaixo da contagem regressiva.
