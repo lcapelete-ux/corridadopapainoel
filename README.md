@@ -179,3 +179,20 @@ O link do **🔗 Convite** agora abre uma página só de inscrição: **`/inscri
 ## Cidade obrigatória no formulário
 
 O formulário de inscrição pede **"Cidade onde mora (obrigatório)"**, logo abaixo do WhatsApp. A cidade aparece no painel embaixo do nome (📍), no backup em Excel (coluna "Cidade") e na Visão geral (card **Cidades**, com as que mais têm inscritos). Rode `supabase/cidade.sql` no SQL Editor (também está no `tudo.sql`). Enquanto o SQL não for rodado, a inscrição continua funcionando normalmente, só que a cidade não fica salva.
+
+## Consumo nos bares (aba Financeiro)
+
+No fim da aba **Financeiro** do painel aparecem os 6 bares do percurso (o 6º pode ser renomeado no ✏️).
+Em cada bar você lança **caixa**, **lata** ou **outro**, com quantidade e valor unitário. Nas caixas
+você informa quantas latas tem por caixa (padrão 12), e o painel calcula as latas equivalentes.
+O botão **📄 PDF dos bares** gera o relatório: total gasto, caixas, latas, gasto por pessoa que
+bebe cerveja, gráfico por bar e a tabela de cada bar.
+
+Esse total não entra sozinho nas despesas do financeiro. Se quiser que entre no resultado,
+lance o valor total como despesa na categoria "Cerveja/chopp".
+
+Para ativar, rode `supabase/bares.sql` no SQL Editor (pode rodar de novo sem problema).
+Qualquer admin lança e renomeia bares, mas só o marcelo apaga lançamentos.
+
+O aviso "200 vagas preenchidas" não abre mais como popup quando o site carrega.
+Ele continua só como seção da página, logo abaixo da contagem regressiva.
