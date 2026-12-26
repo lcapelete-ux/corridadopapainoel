@@ -217,3 +217,13 @@ Para abrir 2027: baixe o backup, zere as inscrições de 2026 (**Reset inscriç�
 revise vagas, lotes, preço e foto do kit, e então coloque as inscrições como abertas no painel. Sem zerar, os
 inscritos de 2026 ocupam as vagas. O financeiro, os bares e a lista de espera de 2026 não são apagados
 pelo reset. O roteiro mostrado é o de 2026 até o de 2027 ser definido.
+
+## Pré-inscrição 2027 (só para quem está na lista de 2026)
+
+Página `/pre-2027/`: a pessoa digita o WhatsApp com DDD e, se o número estiver na lista de 2026, preenche a
+pré-inscrição (sem pagamento). O link não aparece no site; é copiado na aba **Inscritos 2027** do painel, que
+também mostra a lista, gera PDF e planilha, fecha o link e libera um número novo para quem trocou de celular.
+
+Rode `supabase/pre-inscricao-2027.sql` antes de zerar as inscrições de 2026: ele guarda uma cópia dos números.
+Usa tabelas próprias (`lista_2026`, `preinscricoes_2027`) e não altera as inscrições nem as travas. Um número usado
+por duas pessoas em 2026 vale para duas. A lista de espera de 2026 não entra.
