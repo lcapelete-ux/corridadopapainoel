@@ -221,7 +221,9 @@ pelo reset. O roteiro mostrado é o de 2026 até o de 2027 ser definido.
 ## Pré-inscrição 2027 (só para quem está na lista de 2026)
 
 Página `/pre-2027/`: a pessoa digita o WhatsApp com DDD e, se o número estiver na lista de 2026, preenche a
-pré-inscrição (sem pagamento). O link não aparece no site; é copiado na aba **Inscritos 2027** do painel, que
+pré-inscrição (sem pagamento). Os dados de 2026 já vêm preenchidos e podem
+ser editados; a cidade é obrigatória (botões com as cidades da região ou digitada). Nascimento e e-mail aparecem
+mascarados, porque qualquer um pode digitar o número de outra pessoa. O link não aparece no site; é copiado na aba **Inscritos 2027** do painel, que
 também mostra a lista, gera PDF e planilha, fecha o link e libera um número novo para quem trocou de celular.
 
 Rode `supabase/pre-inscricao-2027.sql` antes de zerar as inscrições de 2026: ele guarda uma cópia dos números.
