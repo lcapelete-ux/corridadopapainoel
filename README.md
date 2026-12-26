@@ -1,4 +1,4 @@
-# 4ª Corrida do Papai Noel — 2026
+# 5ª Corrida do Papai Noel — 2027
 
 Site pronto (já compilado). Não precisa de build: basta publicar a pasta raiz.
 Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto no Netlify.
@@ -32,7 +32,7 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 
 ## Data de nascimento e chave Pix
 - Execute `supabase/nascimento-pix.sql` no SQL Editor (ou o `supabase/tudo.sql` inteiro).
-- A data de nascimento é obrigatória na inscrição; quem não tem 18 anos até o dia da corrida (23/12/2026) não consegue se inscrever, no site e também no banco.
+- A data de nascimento é obrigatória na inscrição; quem não tem 18 anos até o dia da corrida (23/12/2027) não consegue se inscrever, no site e também no banco.
 - Em **Controle de Inscrições → 4. Pagamento**, preencha **Chave Pix**: ela aparece em destaque no formulário com o botão **Copiar chave Pix**. O campo de instruções continua para o nome do recebedor e avisos.
 
 ## Avisar pagamento depois da inscrição
@@ -73,7 +73,7 @@ Todos os caminhos são relativos, então funciona tanto no GitHub Pages quanto n
 - `supabase/protecao-reset.sql` (já aplicado e incluso no `tudo.sql`):
   - O banco recusa apagar mais de 3 inscrições de uma vez, a não ser pela função `zerar_inscricoes`, que confere a senha do marcelo no próprio Supabase.
   - Toda inscrição apagada vai antes para a tabela `registrations_lixeira`. O comando para recuperar está no fim do arquivo.
-- No painel, o botão **Reset 2026** pede a frase "APAGAR TUDO" e a senha do marcelo, e baixa o backup em Excel antes de apagar. Sem o backup, nada é apagado.
+- No painel, o botão **Reset inscrições** pede a frase "APAGAR TUDO" e a senha do marcelo, e baixa o backup em Excel antes de apagar. Sem o backup, nada é apagado.
 
 ## Consultar minha inscrição
 - Rode `supabase/consulta-inscricao.sql` (já incluso no `tudo.sql`; precisa do `protecao-reset.sql` antes).
@@ -203,3 +203,17 @@ de novo sem problema). Qualquer admin lança, renomeia e marca pago; só o marce
 
 O aviso "200 vagas preenchidas" não abre mais como popup quando o site carrega.
 Ele continua só como seção da página, logo abaixo da contagem regressiva.
+
+## Virada para 2027 (5ª edição)
+
+O site fala da 5ª Corrida (23/12/2027, 18h30), com contagem regressiva e inscrições fechadas. Enquanto
+`supabase/temporada-2027.sql` não for rodado, o site mostra "Inscrições 2027 em breve" mesmo que o
+painel esteja como aberta. Esse arquivo fecha as inscrições no banco, cancela os convites de 2026,
+confere os 18 anos em 23/12/2027 e não apaga nada.
+
+Os dados de 2026 continuam no painel e os PDFs deles (sorteio, idades, bares) seguem saindo como 4ª edição.
+
+Para abrir 2027: baixe o backup, zere as inscrições de 2026 (**Reset inscrições**, senha do marcelo),
+revise vagas, lotes, preço e foto do kit, e então coloque as inscrições como abertas no painel. Sem zerar, os
+inscritos de 2026 ocupam as vagas. O financeiro, os bares e a lista de espera de 2026 não são apagados
+pelo reset. O roteiro mostrado é o de 2026 até o de 2027 ser definido.
