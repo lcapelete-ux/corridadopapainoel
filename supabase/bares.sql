@@ -8,7 +8,7 @@ create table if not exists public.bares (
   ordem  int  not null default 0
 );
 insert into public.bares (id, nome, ordem) values
-  (1, 'Bar do Denilson', 1), (2, 'Bar Alvorada', 2), (3, 'Bar do Amauri', 3),
+  (1, 'Bar Serrano', 1), (2, 'Bar Alvorada', 2), (3, 'Bar do Amauri', 3),
   (4, 'Bar Bela Vista', 4), (5, 'Braca''s Beer', 5), (6, '6º bar', 6)
 on conflict (id) do nothing;
 
