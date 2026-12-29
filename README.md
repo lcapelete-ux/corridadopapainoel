@@ -187,7 +187,8 @@ Cada quadro mostra garrafas, valor unitário (ou médio, se houver preços difer
 Você lança garrafa, caixa, lata ou outro, com quantidade e valor unitário, e marca o bar como
 **pago**. O painel guarda quem marcou e quando. No topo aparecem o total, o que já foi pago, o que
 falta pagar, as garrafas e um gráfico por bar (verde = pago, vermelho = a pagar).
-O botão **📄 Relatório completo (PDF)** gera o resumo por bar com a situação, o gráfico, o detalhe
+No topo do Financeiro, **📄 Gerar relatório completo** baixa um PDF único com saldo, preço unitário, garrafas, caixas e
+total de cada bar, todos os gastos, receitas e custo por pessoa. O botão **📄 PDF só dos bares** gera o resumo por bar com a situação, o gráfico, o detalhe
 de cada bar e o total pago e a pagar.
 
 Na **caixa**, o valor unitário é o preço de UMA garrafa: o total é caixas × 24 garrafas × valor da
